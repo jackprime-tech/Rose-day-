@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<!-- MOBILE VIEWPORT -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="HandheldFriendly" content="true">
+<meta name="MobileOptimized" content="width">
+
+<title>Happy Rose Day</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    background: linear-gradient(135deg, #2b0f1c, #0f2a3d);
+    font-family: 'Poppins', sans-serif;
+    color: #ffffff;
+    text-align: center;
+}
+
+.container {
+    padding: 60px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 66px;
+    margin-bottom: 10px;
+    color: #ffdbe6;
+    animation: floatText 3s ease-in-out infinite;
+    text-shadow: 0 6px 18px rgba(0,0,0,0.6);
+}
+
+h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 44px;
+    margin-top: 0;
+    color: #e6f3ff;
+    animation: floatText 3s ease-in-out infinite;
+    text-shadow: 0 6px 18px rgba(0,0,0,0.6);
+}
+
+p {
+    font-size: 17px;
+    max-width: 650px;
+    margin: 22px auto;
+    line-height: 1.8;
+    color: #f7f7f7;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+.quote {
+    font-style: italic;
+    color: #ffccd9;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+@keyframes floatText {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0); }
+}
+
+.click-note {
+    margin-top: 40px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    opacity: 0.9;
+}
+
+.rose-btn {
+    font-size: 66px;
+    cursor: pointer;
+    margin: 15px 0 25px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+}
+
+#playHint {
+    display: none;
+    font-size: 13px;
+    opacity: 0.85;
+    margin-bottom: 15px;
+}
+
+.float {
+    position: fixed;
+    bottom: -40px;
+    animation: rise 9s linear infinite;
+    opacity: 0.95;
+    z-index: 1;
+}
+
+@keyframes rise {
+    0% { transform: translateY(0); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+.footer {
+    margin-top: 80px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+    color: #ffd1dc;
+    text-shadow: 0 6px 18px rgba(0,0,0,0.6);
+}
+
+#music {
+    display: none;
+    opacity: 0;
+    margin-top: 10px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(255, 80, 130, 0.45);
+    transition: opacity 1.2s ease;
+}
+
+/* MOBILE ADJUSTMENTS */
+@media (max-width: 600px) {
+    h1 { font-size: 48px; }
+    h2 { font-size: 32px; }
+    p { font-size: 15px; padding: 0 10px; }
+    .rose-btn { font-size: 56px; }
+    .footer { font-size: 30px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Happy Rose Day</h1>
+    <h2>To my kitty</h2>
+
+    <p>
+        I'm not gonna say a lot of lines  
+        but just a few things for you.
+    </p>
+
+    <p class="quote">
+        “You make my simple moments special.”  
+        And “I don’t know where this goes,  
+        but I know I like it when it’s you.” ❤️
+    </p>
+
+    <p>
+        This isn’t something big or perfect —  
+        just something honest, made for you.
+    </p>
+
+    <p class="quote">
+        “But whatever happens I’d still choose you.”
+    </p>
+
+    <div class="click-note">Click here</div>
+    <div class="rose-btn" onclick="openRose()">🌹</div>
+
+    <div id="playHint"> 🎶</div>
+
+    <iframe
+        id="music"
+        width="300"
+        height="170"
+        src="https://www.youtube.com/embed/2Vv-BfVoq4g?start=148"
+        allow="encrypted-media"
+        allowfullscreen>
+    </iframe>
+
+    <div class="footer">
+        by your puppy
+    </div>
+</div>
+
+<script>
+const floatingSymbols = ["🌹", "❤️", "💗"];
+let continuousFloating = null;
+
+function createFloat(symbol) {
+    const el = document.createElement("div");
+    el.className = "float";
+    el.innerHTML = symbol;
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = (20 + Math.random() * 15) + "px";
+    el.style.animationDuration = (6 + Math.random() * 5) + "s";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 10000);
+}
+
+function openRose() {
+    const music = document.getElementById("music");
+    const hint = document.getElementById("playHint");
+    const clickNote = document.querySelector(".click-note");
+    const rose = document.querySelector(".rose-btn");
+
+    music.style.display = "block";
+    hint.style.display = "block";
+    setTimeout(() => music.style.opacity = 1, 50);
+
+    clickNote.style.display = "none";
+    rose.style.pointerEvents = "none";
+    rose.style.opacity = "0.85";
+
+    for (let i = 0; i < 30; i++) {
+        setTimeout(() => {
+            createFloat(
+                floatingSymbols[Math.floor(Math.random() * floatingSymbols.length)]
+            );
+        }, i * 70);
+    }
+
+    if (!continuousFloating) {
+        continuousFloating = setInterval(() => {
+            createFloat(
+                floatingSymbols[Math.floor(Math.random() * floatingSymbols.length)]
+            );
+        }, 800);
+    }
+}
+</script>
+
+</body>
+</html>
